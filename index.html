@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COVID-19 Data Analysis</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>COVID-19 Data Analysis</h1>
+      <nav>
+        <a href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <h2>Global Summary</h2>
+      <div class="cards">
+        {% if summary.confirmed is defined %}
+        <div class="card"><span class="label">Total Confirmed</span><span class="value">{{ '{:,}'.format(summary.confirmed) }}</span></div>
+        {% endif %}
+        {% if summary.deaths is defined %}
+        <div class="card death"><span class="label">Total Deaths</span><span class="value">{{ '{:,}'.format(summary.deaths) }}</span></div>
+        {% endif %}
+        {% if summary.recovered is defined %}
+        <div class="card recovered"><span class="label">Total Recovered</span><span class="value">{{ '{:,}'.format(summary.recovered) }}</span></div>
+        {% endif %}
+        {% if summary.active is defined %}
+        <div class="card active"><span class="label">Active</span><span class="value">{{ '{:,}'.format(summary.active) }}</span></div>
+        {% endif %}
+        <div class="card"><span class="label">Countries</span><span class="value">{{ summary.countries }}</span></div>
+        {% if summary.fatality_rate %}
+        <div class="card death"><span class="label">Fatality Rate</span><span class="value">{{ summary.fatality_rate }}%</span></div>
+        {% endif %}
+      </div>
+      <p class="note">Data loaded from country-wise snapshot CSV. Add time-series data later to enable trend lines.</p>
+    </section>
+
+    <section class="charts">
+      <h2>Top Countries</h2>
+      <div class="chart-grid">
+        <div class="chart">{{ bars.confirmed | safe }}</div>
+        <div class="chart">{{ bars.deaths | safe }}</div>
+      </div>
+    </section>
+
+    <section class="insights">
+      <h2>Insights</h2>
+      <ul>
+        <li>Use the charts to compare the most impacted countries.</li>
+        <li>Fatality rate provides a quick sense of severity relative to confirmed cases.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with Flask, Pandas and Plotly.</p>
+    </div>
+  </footer>
+</body>
+</html>
